@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#fbfbf9">
+<title>Margins</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="library">
+  <header>
+    <h1>Library</h1>
+    <div class="head-actions"><button id="upload" class="primary icon" title="Add PDF" aria-label="Add PDF"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><input id="lib-filter" type="search" placeholder="Find a book" aria-label="Find a book" hidden><button class="icon theme-toggle" title="Light / dark" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/></g></svg></button><button id="settings" class="icon" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 4 .6-2h3.8l.6 2 1.8 1 2.1-.4 1.9 3.3-1.4 1.6v2.1l1.4 1.6-1.9 3.3-2.1-.4-1.8 1-.6 2h-3.8l-.6-2-1.8-1-2.1.4-1.9-3.3 1.4-1.6V9.5L3.7 7.9l1.9-3.3 2.1.4z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></svg></button><input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+  </header>
+  <main><div class="case-row"><select id="bookcase" aria-label="Bookshelf"></select><button id="case-rename" title="Rename bookshelf" aria-label="Rename bookshelf">✎</button><button id="case-add" title="New bookshelf" aria-label="New bookshelf">+</button></div>
+    <p id="empty" hidden>Your shelf is empty.<br>Add a PDF, or drop one anywhere on this page.</p>
+    <div id="grid"></div><div id="shelf-end" hidden><button aria-label="Create shelf" title="Create shelf">+</button></div>
+  </main>
+</section>
+
+<section id="reader" hidden>
+  <header id="toolbar">
+    <div class="group left"><button id="back" class="icon" title="Library" aria-label="Library" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM9 4h4v16H9zM15 5l4-1 3 15-4 1z"/></svg></button><button id="panel-toggle" class="icon" title="Contents and bookmarks" aria-label="Contents and bookmarks" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1"/></svg></button><input id="title" aria-label="PDF name" title="Rename" spellcheck="false" autocomplete="off"></div>
+    <div class="toolbar-center"><div class="group mid">
+      <button class="icon" data-tool-btn="pen" title="Pen (P)" aria-label="Pen (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19z"/><path d="M14.500 6.500l3 3"/></svg></button><button class="icon" data-tool-btn="hl" title="Highlighter (H)" aria-label="Highlighter (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-3-3 9-8 5 5-8 9z"/><path d="M6 12l-2 6 3 1 5-1"/><path d="M4 22h16"/></svg></button>
+      <span class="sep"></span><button id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button><button id="redo" class="icon" title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 00-6 6"/></svg></button>
+    </div>
+        <div id="dock">
+      <button id="bookmark" class="icon" title="Bookmark this page (B)" aria-label="Bookmark this page (B)" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v17l-5-4-5 4z"/></svg></button>
+      <span class="pages-box"><input id="page-input" aria-label="Page number"><span id="page-total"></span></span>
+      <button id="side-add" class="icon" title="Add Margin (N)" aria-label="Add Margin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h11l4 4v4M4 3v18h8M15 3v5h4M17 14v8m-4-4h8"/></svg></button>
+      <button id="clip-margin" class="icon" title="Clip to Margin" aria-label="Clip to Margin"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="0.5" stroke-dasharray="3.4 3" stroke-linecap="butt" stroke-width="2"/></svg></button>
+      <span class="sep"></span>
+      <button id="split" title="Two-page view" aria-label="Two-page view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM12 5v14"/></svg></button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-label" title="Toggle whole-page / page-width fit">100%</button><button id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
+    </div><div class="group right"><button id="reader-settings" class="icon" title="Settings" aria-label="Settings"></button><button id="search-toggle" class="icon" title="Search (Ctrl+F)" aria-label="Search (Ctrl+F)" ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button><button id="focus-on" class="icon" title="Focus mode, full screen (F)" aria-label="Focus mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="export" class="icon" title="Download PDF" aria-label="Download PDF" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 12v8h14v-8"/></svg></button><button class="icon theme-toggle" title="Light / dark" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/></g></svg></button></div>
+  </header>
+  <div id="stylebar" hidden><div id="styles"></div></div>
+  <div id="stage">
+    <div id="view" data-tool="pen"></div>
+    <aside id="panel" class="panel" hidden>
+      <nav><button data-tab="toc">Contents</button><button data-tab="bm">Bookmarks</button><button data-tab="web" hidden>Web</button><button id="panel-close" class="close" aria-label="Close panel">×</button></nav>
+      <div id="panel-body"></div>
+    </aside>
+    <div id="search" class="panel" hidden>
+      <div class="search-row"><input id="search-input" type="search" placeholder="Search this PDF" aria-label="Search this PDF" autocomplete="off">
+        <button id="search-prev" aria-label="Previous match">↑</button><button id="search-next" aria-label="Next match">↓</button><button id="search-close" aria-label="Close search">×</button></div>
+      <div id="search-status"></div>
+      <div id="search-results"></div>
+    </div>
+    <div id="focusbar" hidden><button class="icon" data-tool-btn="pen" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19z"/><path d="M14.500 6.500l3 3"/></svg></button><button class="icon" data-tool-btn="hl" aria-label="Highlighter" title="Highlighter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-3-3 9-8 5 5-8 9z"/><path d="M6 12l-2 6 3 1 5-1"/><path d="M4 22h16"/></svg></button><button class="icon" id="focus-panel" aria-label="Contents and bookmarks" title="Contents and bookmarks"></button><button class="icon" id="focus-split" aria-label="Two-page view" title="Two-page view"></button><button class="icon" id="focus-book" aria-label="Bookmark">♧</button><button class="icon" id="focus-add" aria-label="Add Margin">＋</button><button class="icon" id="focus-undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button><span class="sep"></span><button class="icon" id="focus-redo" aria-label="Redo"></button><button class="icon theme-toggle" id="focus-theme" aria-label="Toggle dark mode"></button><button class="icon" id="focus-search" aria-label="Search PDF"></button><button class="icon" id="focus-download" aria-label="Download PDF"></button><button id="focus-off" class="icon" title="Leave focus mode (Esc)" aria-label="Leave focus mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
+
+  </div>
+<div id="pagemenu" hidden></div>
+</section>
+<div id="toast" role="status" hidden></div>
+<dialog id="prefs"><div class="prefs-head"><h1>Settings</h1><button id="done-prefs" aria-label="Close settings">×</button></div><div id="options"></div></dialog><script src="vendor/pdf-lib.min.js"></script><noscript>Margins needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
