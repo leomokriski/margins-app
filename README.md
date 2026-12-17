@@ -10,6 +10,6 @@ I made this app because I wanted a good, minimalistic pdf annotator, with the ab
 
 ### Versions
 
-The main version, which has all its files extracted here, is a windows edge app: you install it as a web app, open it in edge, and install it as an edge app from there, and then it works offline, like a regular app, and is compatible with windows ink.
+The main version, located in the 'Margins' folder, is a windows edge app: you install it as a web app, open it in edge, and install it as an edge app from there, and then it works offline, like a regular app, and is compatible with windows ink.
 
 There is also a macbook version available as zip file, with additional textbox features that I've yet to add to the windows version. This installs as a chrome app, which you can then install as a regular app, although you need to run the Start command in the folder, and go to Privacy and Security, and select open anyways to start it. 
