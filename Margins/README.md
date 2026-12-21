@@ -1,7 +1,5 @@
 # Margins for Edge
 
-# TEST
-
 ## Update an existing installation
 
 Close your open Margins reader so its latest edits are saved. Extract this package and serve its contents at your **existing Margins address**, using the same Edge profile. If you normally run the supplied local server on port 8765, run this in the extracted folder:
